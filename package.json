@@ -1,0 +1,14 @@
+{
+  "name": "diagnostico-drives",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de diagnóstico CFW-09 e CFW-11 com acesso por código de convite",
+  "main": "servidor.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node testes.js"
+  }
+}
