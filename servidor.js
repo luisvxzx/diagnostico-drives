@@ -1,5 +1,5 @@
 'use strict';
-// Servidor do jogo de diagnóstico CFW-09 / CFW-11 com código de convite.
+// Servidor do Jogo de Diagnóstico com código de convite.
 // Sem dependências externas: só Node.js.
 // Armazenamento durável suportado: git-ssh (repositório privado via Deploy Key), github API, postgres ou arquivo local.
 const http = require('http');
@@ -458,7 +458,7 @@ function pagina(titulo, sub, corpo, extra, icone) {
 }
 
 function telaConvite(msg, status) {
-  return pagina('Diagnóstico CFW-09 e CFW-11', 'Jogo de diagnóstico · acesso por convite',
+  return pagina('Jogo de Diagnóstico', 'Jogo de diagnóstico · acesso por convite',
     '<div class="card centro"><div class="hero-ic">' + ico('lock') + '</div><div class="badge-restrito">' + ico('lock') + 'Acesso por convite</div>' +
     '<h1>Digite seu código de convite</h1>' +
     '<p class="mut">Este jogo é restrito. Use o código de convite que você recebeu. Não é preciso criar conta.</p>' +
@@ -469,7 +469,7 @@ function telaConvite(msg, status) {
 }
 
 function telaAdminLogin(msg) {
-  return pagina('Administração', 'Diagnóstico CFW-09 e CFW-11 · administração',
+  return pagina('Administração', 'Jogo de Diagnóstico · administração',
     '<div class="card centro"><div class="hero-ic admin">' + ico('shield') + '</div><h1>Área do administrador</h1><p class="mut">Entre com a senha de administrador. Os códigos de convite dos jogadores não abrem esta área.</p>' +
     aviso(msg, 'bad') +
     '<form method="post" action="/admin/entrar" autocomplete="off" style="text-align:left"><label for="senha">Senha de administrador</label>' +
@@ -490,7 +490,7 @@ function telaAdmin(a, opts) {
         '<button class="btn-peq btn-rev" type="submit">Revogar</button></form>') + '</div></div>';
   }).join('');
   const ativos = db.convites.filter((c) => !c.revogado).length;
-  return pagina('Administração', 'Diagnóstico CFW-09 e CFW-11 · administração',
+  return pagina('Administração', 'Jogo de Diagnóstico · administração',
     (opts.novo ? '<div class="card novo-card centro"><h2>Código novo gerado' + (opts.novoNome ? ' para ' + esc(opts.novoNome) : '') + '</h2><div class="novo">' + esc(formatar(opts.novo)) + '</div>' +
       '<p class="mut small">Envie este código para a pessoa. Ele também fica na lista abaixo.</p></div>' : '') +
     aviso(opts.msg, 'good') +
