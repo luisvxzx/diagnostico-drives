@@ -1,0 +1,15 @@
+node_modules/
+dados/
+backup-*/
+shots/
+shots_*/
+shots*.js
+sequencia_design.js
+video_design.js
+design_*.css
+design_*.js
+resultado-testes*
+*.zip
+.env
+.env.*
+*segredos*
