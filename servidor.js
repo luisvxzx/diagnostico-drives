@@ -24,7 +24,7 @@ const SEGREDOS_DIR = process.env.PASTA_SEGREDOS || path.join(BASE, '..', 'diagno
 const ARQ_SENHA = path.join(SEGREDOS_DIR, 'senha-admin.txt');
 const ARQ_CHAVE = path.join(SEGREDOS_DIR, 'chave-dados.key');
 
-const SESSAO_MS = 12 * 60 * 60 * 1000;      // sessão do jogador: 12 h
+const SESSAO_MS = 7 * 24 * 60 * 60 * 1000; // sessão do jogador: 7 dias (604800 s)
 const ADMIN_MS = 60 * 60 * 1000;            // sessão do administrador: 1 h
 const MAX_ERROS = 5;                        // tentativas erradas antes de bloquear
 const JANELA_MS = 15 * 60 * 1000;           // janela de contagem / tempo de bloqueio
@@ -508,7 +508,7 @@ function telaAdmin(a, opts) {
 // Jogo servido: acrescenta um botão "Sair" e uma checagem periódica da sessão,
 // para que uma aba já aberta volte à tela de convite quando o código for revogado.
 function jogoParaServir() {
-  let html = fs.readFileSync(JOGO, 'utf8');
+  let html = carregarJogoHtml();
   const extra = '<form method="post" action="/sair" class="sair-top" id="sair-top">' +
     '<button type="submit" aria-label="Sair" title="Sair"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></button></form>' +
     '<script>(function(){var f=document.getElementById("sair-top"),w=document.querySelector("header.top .wrap");if(f&&w)w.appendChild(f);})();<' + '/script>' +
